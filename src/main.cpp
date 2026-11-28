@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <algorithm>
+#include <cctype>
 
 using namespace geode::prelude;
 
@@ -13,18 +14,17 @@ void reloadDeathSounds() {
     g_deathSounds.clear();
     auto dir = Mod::get()->getConfigDir() / "death_sounds";
     
-    // Use Geode's built-in file utilities so it works cleanly with asp::fs::Path
-    if (!file::exists(dir)) {
-        (void)file::createDirectoryAll(dir);
-        return;
-    }
+    // Safely creates the directory if missing, or does nothing if it already exists
+    (void)file::createDirectoryAll(dir);
 
     auto filesRes = file::readDirectory(dir);
     if (!filesRes) return;
 
     for (const auto& entry : filesRes.unwrap()) {
-        auto ext = entry.extension().string();
-        std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
+        std::string ext(entry.extension().value_or(""));
+        std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c) {
+            return static_cast<char>(std::tolower(c));
+        });
         
         if (ext == ".ogg" || ext == ".mp3" || ext == ".wav") {
             g_deathSounds.push_back(entry.string());
