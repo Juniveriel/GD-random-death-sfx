@@ -29,7 +29,8 @@ void reloadDeathSounds() {
             return static_cast<char>(std::tolower(c));
         });
 
-        if (ext == ".ogg" || ext == ".mp3" || ext == ".wav") {
+        if (ext == "ogg" || ext == "mp3" || ext == "wav" ||
+            ext == ".ogg" || ext == ".mp3" || ext == ".wav") {
             g_deathSounds.push_back(entry.string());
         }
     }
