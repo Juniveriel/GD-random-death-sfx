@@ -38,6 +38,8 @@ $on_mod(Loaded) {
 
 class $modify(RandomDeathSFXEngine, FMODAudioEngine) {
     int playEffect(std::string path, float speed, float p2, float volume) {
+        log::info("playEffect called with: {}", path);
+
         if (path == "explode_11.ogg" && !g_deathSounds.empty()) {
             static std::mt19937 rng(std::random_device{}());
             std::uniform_int_distribution<size_t> dist(0, g_deathSounds.size() - 1);
