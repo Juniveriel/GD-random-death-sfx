@@ -1,0 +1,11 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "juniveriel.random_death_sfx",
+	"name": "Random Death SFX",
+	"version": "v1.0.0",
+	"developer": "Juniveriel",
+	"description": "Plays a random custom death sound effect."
+}
